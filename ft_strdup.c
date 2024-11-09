@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_strdup.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: veehome <marvin@42.fr>                     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/11/09 16:51:41 by veehome           #+#    #+#             */
+/*   Updated: 2024/11/09 18:18:24 by vlow             ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "libft.h"
 #include <stdlib.h>
 
@@ -8,49 +20,49 @@
 /// string is obtained with `malloc` and should be freed by the caller.
 /// 
 /// @param s The source string to be duplicated
-/// @return A pointer to the duplicated string, or `NULL` if memory allocation fails
-char *ft_strdup(const char *s)
+/// @return A pointer to the duplicated string, or
+///			`NULL` if memory allocation fails
+char	*ft_strdup(const char *s)
 {
-    char *dup;
+	char	*dup;
 
-    if (!s)
-        return (NULL);
-    dup = malloc(ft_strlen(s) + 1);
-    if (!dup)
-        return (NULL);
-    ft_strcpy(dup, s);
-    return (dup);
+	if (!s)
+		return (NULL);
+	dup = malloc(ft_strlen(s) + 1);
+	if (!dup)
+		return (NULL);
+	ft_strlcpy(dup, s, ft_strlen(s) + 1);
+	return (dup);
 }
-
 
 /*#include <stdio.h>*/
 /*#include <string.h>*/
 /**/
 /*int main(void)*/
 /*{*/
-/*    const char *src = "Hello, world!";*/
-/*    char *dup = ft_strdup(src);*/
+/*	const char *src = "Hello, world!";*/
+/*	char *dup = ft_strdup(src);*/
 /**/
-/*    if (dup)*/
-/*    {*/
-/*        printf("ft_strdup result: %s\n", dup);*/
-/*        free(dup);*/
-/*    }*/
-/*    else*/
-/*    {*/
-/*        printf("ft_strdup failed to allocate memory.\n");*/
-/*    }*/
+/*	if (dup)*/
+/*	{*/
+/*		printf("ft_strdup result: %s\n", dup);*/
+/*		free(dup);*/
+/*	}*/
+/*	else*/
+/*	{*/
+/*		printf("ft_strdup failed to allocate memory.\n");*/
+/*	}*/
 /**/
-/*    char *std_dup = strdup(src);*/
-/*    if (std_dup)*/
-/*    {*/
-/*        printf("strdup result: %s\n", std_dup);*/
-/*        free(std_dup);*/
-/*    }*/
-/*    else*/
-/*    {*/
-/*        printf("strdup failed to allocate memory.\n");*/
-/*    }*/
+/*	char *std_dup = strdup(src);*/
+/*	if (std_dup)*/
+/*	{*/
+/*		printf("strdup result: %s\n", std_dup);*/
+/*		free(std_dup);*/
+/*	}*/
+/*	else*/
+/*	{*/
+/*		printf("strdup failed to allocate memory.\n");*/
+/*	}*/
 /**/
-/*    return 0;*/
+/*	return 0;*/
 /*}*/

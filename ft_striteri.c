@@ -1,5 +1,16 @@
-#include "libft.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_striteri.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: veehome <marvin@42.fr>                     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/11/09 16:52:35 by veehome           #+#    #+#             */
+/*   Updated: 2024/11/09 16:53:45 by veehome          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
+#include "libft.h"
 
 /// @brief Apply a function to each character of a string with its index
 /// 
@@ -10,36 +21,35 @@
 ///  
 /// @param s The string to be iterated over
 /// @param f The function to apply to each character of the string
-void ft_striteri(char *s, void (*f)(unsigned int, char*))
+void	ft_striteri(char *s, void (*f)(unsigned int, char*))
 {
-  unsigned int i;
+	unsigned int	i;
 
-  i = 0;
-  while (s[i])
-  {
-    f(i, &s[i]);
-    i++;
-  }
+	i = 0;
+	while (s[i])
+	{
+		f(i, &s[i]);
+		i++;
+	}
 }
-
 
 /*#include <stdio.h>*/
 /**/
 /*void f(unsigned int i, char *c)*/
 /*{*/
-/*    if (i % 2 == 0 && *c >= 'a' && *c <= 'z')*/
-/*    {*/
-/*        *c -= 32;*/
-/*    }*/
+/*	if (i % 2 == 0 && *c >= 'a' && *c <= 'z')*/
+/*	{*/
+/*		*c -= 32;*/
+/*	}*/
 /*}*/
 /**/
 /*int main(void)*/
 /*{*/
-/*    char str1[] = "hello, world!";*/
-/*    printf("Original string 1: %s\n", str1);*/
-/*    ft_striteri(str1, f);*/
-/*    printf("Modified string 1: %s\n", str1);*/
+/*	char str1[] = "hello, world!";*/
+/*	printf("Original string 1: %s\n", str1);*/
+/*	ft_striteri(str1, f);*/
+/*	printf("Modified string 1: %s\n", str1);*/
 /**/
 /**/
-/*    return 0;*/
+/*	return 0;*/
 /*}*/

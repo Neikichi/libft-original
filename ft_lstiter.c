@@ -1,24 +1,37 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_lstiter.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: veehome <marvin@42.fr>                     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/11/09 15:59:18 by veehome           #+#    #+#             */
+/*   Updated: 2024/11/09 16:00:22 by veehome          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "libft.h"
 
 /// @brief Iterate through the list and apply a function to each element
 /// 
-/// This function iterates through the given linked list `lst` and applies the function
+/// This function iterates through the given linked list `lst` 
+/// and applies the function
 /// `f` to the content of each element.
 /// 
 /// @param lst A pointer to the beginning of the list
 /// @param f A pointer to a function used to apply to each element's content
-void ft_lstiter(t_list *lst, void (*f)(void *))
+void	ft_lstiter(t_list *lst, void (*f)(void *))
 {
-  if (!lst || !f)
-    return;
-  t_list *temp;
+	t_list	*temp;
 
-  temp = lst;
-  while (temp)
-  {
-    f(temp->content);
-    temp = temp->next;
-  }
+	if (!lst || !f)
+		return ;
+	temp = lst;
+	while (temp)
+	{
+		f(temp->content);
+		temp = temp->next;
+	}
 }
 
 /*#include <stdio.h>*/
